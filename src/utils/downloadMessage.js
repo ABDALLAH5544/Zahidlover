@@ -1,0 +1,2 @@
+async function save(s,msg){await document.fonts.load('40px Amiri',msg).catch(()=>{});const k=document.createElement('canvas'),g=k.getContext('2d'),L=msg.split('\n');k.width=1080;k.height=300+L.length*80;g.fillStyle='#F8E8EE';g.fillRect(0,0,k.width,k.height);g.fillStyle='#42172D';g.textAlign='center';g.direction='rtl';g.font='56px "Aref Ruqaa"';g.fillText(s.title,540,120);g.font='40px Amiri';L.forEach((t,i)=>g.fillText(t,540,230+i*80,1000));const a=document.createElement('a');a.download='message.png';a.href=k.toDataURL();a.click()}
+

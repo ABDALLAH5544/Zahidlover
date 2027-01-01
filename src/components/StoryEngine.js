@@ -1,0 +1,8 @@
+function opening(s){view(`<h1>${s.title}</h1><p>${s.subtitle}</p><button id="p">شغّل الفيلم</button><button id="m">القائمة</button>`,s.theme);on('p',()=>scene(s,0));on('m',home)}
+function scene(s,n){const{heading:h,paragraphs:ps,backgroundTheme:b,interactionType:type,animation}=s.scenes[n];paused=skip=false;
+ view(`<div class="dots" aria-hidden="true">${[0,1,2,3,4].map(k=>`<i class="${k<=n?'on':''}">♥</i>`).join('')}</div><p>المشهد ${n+1} من 5</p><h2>${h}</h2><div class="text ${type}${type=='paper'?' paper':''}">${ps.map(()=>'<p></p>').join('')}</div><button id="prev" ${n?'':'disabled'}>السابق</button><button id="pause">إيقاف مؤقت</button><button id="all">عرض النص كامل</button><button id="next">${n<4?'التالي':'النهاية'}</button><br><button id="m">الخروج للقائمة</button>`,b);
+ app.className=animation;if(animation=='particles')burst(innerWidth/2,innerHeight/2,['✦','♥']);
+ const el=app.querySelectorAll('.text p');let i=0,j=0;
+ (function type_(){if(i>=ps.length)return;if(!paused){if(skip||document.body.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches){el.forEach((e,k)=>e.textContent=ps[k]);return}el[i].textContent=ps[i].slice(0,++j);if(j>=ps[i].length){i++;j=0}}timer=setTimeout(type_,j?35:500)})();
+ if(type=='fun'){el.forEach(e=>e.onclick=v=>burst(v.clientX,v.clientY,['♥','💬','🎉']));burst(innerWidth/2,innerHeight/3,['■','●','♥'])}
+ on('prev',()=>scene(s,n-1));on('next',()=>n<4?scene(s,n+1):ending(s));on('pause',e=>e.target.textContent=(paused=!paused)?'استئناف':'إيقاف مؤقت');on('all',()=>{skip=true;paused=false;$('#pause').textContent='إيقاف مؤقت'});on('m',home)}

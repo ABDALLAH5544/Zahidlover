@@ -1,0 +1,8 @@
+#app.blur{animation-name:blur}@keyframes blur{from{filter:blur(25px);opacity:0}}
+#app.scale{animation-name:zoom}@keyframes zoom{from{scale:.6;opacity:0}}
+#app.fade{animation-name:fade}@keyframes fade{from{opacity:0}}
+h2{animation:reveal 1.4s}@keyframes reveal{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.env{position:relative;width:170px;height:110px;background:#D85B88;border-radius:8px;perspective:500px}
+.env i{position:absolute;inset:0 0 45% 0;background:#F3A9C1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.7s}
+.env.open{transform:none;opacity:1}.env.open i{transform:rotateX(180deg)}
+#letter:not([hidden]){animation:rise 1s}@keyframes rise{from{translate:0 60px;opacity:0}}
